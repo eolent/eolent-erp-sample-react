@@ -8783,6 +8783,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            /** @description The printable invoice of a print link, as an HTML page with a strict Content-Security-Policy. The link is the only credential; it is consumed by the first request, and a repeat, an expired or an unknown link is 410. */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     invoicingProductsList: {
@@ -12065,8 +12074,6 @@ export interface operations {
                             createdAt: string;
                             /** Format: date-time */
                             updatedAt: string;
-                            /** @default null */
-                            administrator?: string | null;
                         }[];
                         nextCursor: string | null;
                         /** @default null */
@@ -12144,8 +12151,6 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
-                        /** @default null */
-                        administrator?: string | null;
                     };
                 };
             };
@@ -12201,8 +12206,6 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
-                        /** @default null */
-                        administrator?: string | null;
                     };
                 };
             };
@@ -12290,8 +12293,6 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
-                        /** @default null */
-                        administrator?: string | null;
                     };
                 };
             };
@@ -12383,8 +12384,6 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
-                        /** @default null */
-                        administrator?: string | null;
                     };
                 };
             };
@@ -12458,8 +12457,6 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
-                        /** @default null */
-                        administrator?: string | null;
                     };
                 };
             };

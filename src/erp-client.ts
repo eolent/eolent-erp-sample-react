@@ -1,5 +1,5 @@
-import { createClientFor } from "./client.ts";
-import type { ClientOf, ClientOptions } from "./client.ts";
+import { createClientFor } from "@eolent/api-client";
+import type { ClientOf, ClientOptions } from "@eolent/api-client";
 import type { FilterableProperties } from "./generated/erp-filterable.ts";
 import type { SortableProperties } from "./generated/erp-sortable.ts";
 import type { components, operations, paths } from "./generated/erp-schema.ts";

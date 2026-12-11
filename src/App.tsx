@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { ApiError, createClient } from "@eolent/api-client";
 import type { Client, Problem } from "@eolent/api-client";
-import { createErpClient } from "@eolent/api-client/erp";
+import { createErpClient } from "./erp-client.ts";
 import { createModuleRegistry, createStaticAuthSession, loadAccess } from "@eolent/core";
 import type { Access, AuthSession } from "@eolent/core";
 import { AccessProvider, AuthProvider } from "@eolent/core/react";

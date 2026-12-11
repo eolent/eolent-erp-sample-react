@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+node_modules
+**/generated
+openapi
+e2e/screenshots/__screenshots__

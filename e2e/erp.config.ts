@@ -26,7 +26,7 @@ export default defineConfig({
     ...(process.env.E2E_BROWSER_CHANNEL === undefined ? {} : { channel: process.env.E2E_BROWSER_CHANNEL }),
   },
   webServer: {
-    command: "pnpm --filter @eolent/erp-sample-app dev",
+    command: "pnpm dev",
     url: "http://localhost:5174",
     reuseExistingServer: process.env.CI === undefined,
     timeout: 60_000,

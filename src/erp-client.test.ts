@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createErpClient } from "./erp.ts";
-import { ifMatch } from "./index.ts";
+import { createErpClient } from "./erp-client.ts";
+import { ifMatch } from "@eolent/api-client";
 
 // A fetch that records the request and answers with an empty list.
 function fake(): {

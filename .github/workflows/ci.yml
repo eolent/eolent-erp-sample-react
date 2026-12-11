@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - name: The generated types match the OpenAPI description
+        run: pnpm api:check
+      - run: pnpm test
+      - run: pnpm build
+
+  licences:
+    name: licences
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm scan:licences
+
+  # The golden description of the backend is the one of eolent-erp-sample-dotnet, and the end-to-end tests and the screenshots run against that backend, started from its main branch
+  # on a real PostgreSQL (its released packages of the kernel, Parties and Invoicing).
+  e2e:
+    name: e2e and screenshots (against eolent-erp-sample-dotnet)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: eolent_erp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: eolent/eolent-erp-sample-dotnet
+          path: backend
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: backend/global.json
+      - run: pnpm install --frozen-lockfile
+      - name: The copy of the backend's description is the backend's
+        run: diff -u openapi/erp.v1.json backend/openapi/erp.v1.json
+      - name: Build the backend
+        working-directory: backend
+        run: |
+          dotnet restore --locked-mode
+          dotnet build --no-restore -c Release src/Eolent.Samples.Erp
+      - name: Start the backend
+        working-directory: backend
+        run: |
+          EOLENT_SAMPLE_CONNECTION="Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=eolent_erp" \
+          EOLENT_SAMPLE_CREATE_SCHEMA=1 \
+          EOLENT_SAMPLE_TOKENS_FILE="$RUNNER_TEMP/erp-tokens.env" \
+          Parties__TombstoneSecret="ci-secret-of-this-run-only" \
+          ASPNETCORE_URLS=http://localhost:18081 \
+          nohup dotnet run --no-build -c Release --project src/Eolent.Samples.Erp > "$RUNNER_TEMP/erp.log" 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do
+            if curl -fsS -o /dev/null http://localhost:18081/openapi/v1.json; then exit 0; fi
+            if ! kill -0 "$pid" 2>/dev/null; then echo "The backend exited while starting"; cat "$RUNNER_TEMP/erp.log"; exit 1; fi
+            sleep 1
+          done
+          echo "The backend did not answer within 60 seconds"; cat "$RUNNER_TEMP/erp.log"; exit 1
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end tests
+        env:
+          EOLENT_ERP_API_URL: http://localhost:18081
+          EOLENT_ERP_TOKENS_FILE: ${{ runner.temp }}/erp-tokens.env
+        run: pnpm e2e
+      - name: Screenshots
+        env:
+          EOLENT_ERP_API_URL: http://localhost:18081
+          EOLENT_ERP_TOKENS_FILE: ${{ runner.temp }}/erp-tokens.env
+        run: pnpm e2e:screenshots
+      - name: The backend's log
+        if: failure()
+        run: cat "$RUNNER_TEMP/erp.log"
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-reports
+          path: |
+            e2e/playwright-report-erp
+            e2e/playwright-report-screenshots
+          if-no-files-found: ignore
