@@ -16,10 +16,3 @@ export function usePerson(): Person {
   }
   return person;
 }
-
-/** The `sub` claim of a token: the id the backend knows the person by. The backend, not this page, decides what the token may do. */
-export function subjectOf(token: string): string {
-  const payload = token.split(".")[1] ?? "";
-  const claims = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))) as { sub?: string };
-  return claims.sub ?? "";
-}
