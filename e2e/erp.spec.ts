@@ -232,7 +232,12 @@ async function mailTo(address: string, subject: string): Promise<boolean> {
   return items.some((item) => item.to.includes(address) && item.raw.includes(`Subject: ${subject}`));
 }
 
-async function decide(page: Page, title: string, outcome: "Approve" | "Reject", comment: string): Promise<void> {
+async function decide(
+  page: Page,
+  title: string,
+  outcome: "Approve" | "Reject",
+  comment: string,
+): Promise<void> {
   await open(page, "My approvals");
   const row = page.getByRole("row", { name: new RegExp(title) });
   await row.getByRole("button", { name: "Decide" }).click();
