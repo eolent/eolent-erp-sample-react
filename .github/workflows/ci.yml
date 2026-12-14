@@ -69,6 +69,13 @@ jobs:
         with:
           repository: eolent/eolent-erp-sample-dotnet
           path: backend
+      # The mail catcher of the hub's conformance suite: the backend sends the e-mails of the purchase-request story to it (SMTP 1025), and the test reads what arrived (http://127.0.0.1:8097/received).
+      - uses: actions/checkout@v7
+        with:
+          repository: eolent/eolent
+          ref: 39f35d208c9e2298610f104b50fe1a356ca1dd12
+          path: hub
+          sparse-checkout: conformance/mail-catcher
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
         with:
@@ -85,6 +92,11 @@ jobs:
         run: |
           dotnet restore --locked-mode
           dotnet build --no-restore -c Release src/Eolent.Samples.Erp
+      - name: Start the mail catcher
+        run: |
+          nohup node hub/conformance/mail-catcher/server.mjs --smtp-port 1025 --http-port 8097 > "$RUNNER_TEMP/catcher.log" 2>&1 &
+          for i in $(seq 1 20); do if curl -fsS -o /dev/null http://127.0.0.1:8097/received; then exit 0; fi; sleep 1; done
+          cat "$RUNNER_TEMP/catcher.log"; exit 1
       - name: Start the backend
         working-directory: backend
         run: |
