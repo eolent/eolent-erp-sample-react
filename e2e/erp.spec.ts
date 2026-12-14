@@ -222,3 +222,76 @@ test("the screens switch to Czech", async ({ page }) => {
   await page.getByRole("link", { name: "Faktury", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Faktury" })).toBeVisible();
 });
+
+// The purchase-request story of @eolent/approvals: three people, two steps, an e-mail at the end. The mail catcher is the one the backend sends to (SMTP 1025); its HTTP side lists what arrived.
+const catcher = process.env.EOLENT_MAIL_CATCHER_URL ?? "http://127.0.0.1:8097";
+
+async function mailTo(address: string, subject: string): Promise<boolean> {
+  const response = await fetch(`${catcher}/received`);
+  const { items } = (await response.json()) as { items: { to: string[]; raw: string }[] };
+  return items.some((item) => item.to.includes(address) && item.raw.includes(`Subject: ${subject}`));
+}
+
+async function decide(page: Page, title: string, outcome: "Approve" | "Reject", comment: string): Promise<void> {
+  await open(page, "My approvals");
+  const row = page.getByRole("row", { name: new RegExp(title) });
+  await row.getByRole("button", { name: "Decide" }).click();
+  const dialog = page.getByRole("dialog", { name: "Your decision" });
+  await dialog.getByLabel("Comment").fill(comment);
+  await dialog.getByRole("button", { name: outcome, exact: true }).click();
+  await expect(dialog).toBeHidden();
+}
+
+test("a purchase request goes through two approvers and the requester is told by e-mail; a second one is rejected", async ({
+  page,
+}) => {
+  const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
+  const big = `Laptops ${stamp}`;
+  const small = `Chairs ${stamp}`;
+
+  // Ann asks for 80 000 CZK: above the limit of 50 000, so the head of the department and then finance decide.
+  await signInAs(page, "ann");
+  for (const [title, amount] of [
+    [big, "80000"],
+    [small, "10000"],
+  ] as const) {
+    await open(page, "Purchase requests");
+    await page.getByLabel("What").fill(title);
+    await page.getByLabel("Amount (CZK)").fill(amount);
+    await page.getByRole("button", { name: "Submit for approval" }).click();
+    await expect(page.getByRole("link", { name: title })).toBeVisible();
+  }
+  await page.getByRole("link", { name: big }).click();
+  await expect(page.getByText("pending approval")).toBeVisible();
+  // Nobody approves their own request: Ann has nothing in My approvals.
+  await open(page, "My approvals");
+  await expect(page.getByRole("row", { name: new RegExp(big) })).toHaveCount(0);
+
+  // Bob (the head of the department) approves the first and rejects the second; finance is not asked about the 10 000.
+  await page.getByRole("button", { name: /^Account menu/ }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await signInAs(page, "bob");
+  await decide(page, big, "Approve", "Needed for the new hires");
+  await decide(page, small, "Reject", "Not this quarter");
+
+  // Carol (finance) sees only the 80 000 one, and approves it.
+  await page.getByRole("button", { name: /^Account menu/ }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await signInAs(page, "carol");
+  await open(page, "My approvals");
+  await expect(page.getByRole("row", { name: new RegExp(small) })).toHaveCount(0);
+  await decide(page, big, "Approve", "Within budget");
+
+  // Ann sees both outcomes, and was told by e-mail.
+  await page.getByRole("button", { name: /^Account menu/ }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await signInAs(page, "ann");
+  await open(page, "Purchase requests");
+  const bigRow = page.getByRole("listitem").filter({ hasText: big });
+  const smallRow = page.getByRole("listitem").filter({ hasText: small });
+  await expect(bigRow.getByText("approved", { exact: true })).toBeVisible();
+  await expect(smallRow.getByText("rejected", { exact: true })).toBeVisible();
+  await expect.poll(() => mailTo("ann@alpha.example", `Approved: ${big}, 80000 CZK`)).toBe(true);
+  await expect.poll(() => mailTo("ann@alpha.example", `Rejected: ${small}, 10000 CZK`)).toBe(true);
+  await expect.poll(() => mailTo("bob@alpha.example", `Approval needed: ${big}, 80000 CZK`)).toBe(true);
+});

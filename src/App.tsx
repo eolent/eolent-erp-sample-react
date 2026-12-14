@@ -6,6 +6,12 @@ import { createErpClient } from "./erp-client.ts";
 import { createModuleRegistry, createStaticAuthSession, loadAccess } from "@eolent/core";
 import type { Access, AuthSession } from "@eolent/core";
 import { AccessProvider, AuthProvider } from "@eolent/core/react";
+import {
+  ApprovalsClientProvider,
+  approvalsMessages,
+  approvalsModule,
+  createApprovalsClient,
+} from "@eolent/approvals";
 import { AuditClientProvider, auditMessages, auditModule } from "@eolent/audit";
 import { IdentityClientProvider, identityMessages, identityModule } from "@eolent/identity";
 import { InvoicingClientProvider, invoicingMessages, invoicingModule } from "@eolent/invoicing";
@@ -35,6 +41,8 @@ import {
   applyTheme,
 } from "@eolent/ui";
 import type { ThemeMode } from "@eolent/ui";
+import { purchasesMessages, purchasesModule } from "./purchases.tsx";
+import { PersonContext } from "./session.ts";
 import {
   browserStore,
   preferenceKeys,
@@ -48,6 +56,9 @@ import {
 const registry = createModuleRegistry<ComponentType>();
 registry.register(partiesModule());
 registry.register(invoicingModule());
+// Purchase requests and their approvals: the application's own page (purchases.tsx) and the screens of @eolent/approvals (My approvals, delegations, flows).
+registry.register(purchasesModule());
+registry.register(approvalsModule());
 // The platform modules the backend serves too: the screens of the identity, tenants and audit modules.
 registry.register(identityModule());
 registry.register(tenantsModule());
@@ -55,6 +66,8 @@ registry.register(auditModule());
 const catalog = createMessageCatalog();
 catalog.register("parties", partiesMessages);
 catalog.register("invoicing", invoicingMessages);
+catalog.register("purchases", purchasesMessages);
+catalog.register("approvals", approvalsMessages);
 catalog.register("identity", identityMessages);
 catalog.register("tenants", tenantsMessages);
 catalog.register("audit", auditMessages);
@@ -202,6 +215,8 @@ type Phase =
       session: AuthSession;
       client: ReturnType<typeof createErpClient>;
       platform: Client;
+      approvals: ReturnType<typeof createApprovalsClient>;
+      person: { readonly name: string; readonly id: string; readonly token: string };
     };
 
 export function App(): ReactNode {
@@ -281,8 +296,16 @@ export function App(): ReactNode {
         tenant = first.items[0]?.id;
       }
       const access = await loadAccess(() => client.get("/api/v1/me/access", {}));
+      const approvals = createApprovalsClient({
+        baseUrl: "",
+        getToken: session.getToken,
+        getTenant: () => tenant,
+        getLanguage: () => cultureRef.current,
+      });
+      const id = subjectOf(token);
+      const person = { name: id, id, token };
       writePreference(browserStore("session"), preferenceKeys.token, token);
-      setPhase({ kind: "ready", access, session, client, platform });
+      setPhase({ kind: "ready", access, session, client, platform, approvals, person });
     } catch (error) {
       // Only a refusal of the token drops it: one kept from an earlier visit is expired or from another backend run (the sample issues new ones at every start), so the page asks again, quietly. A network failure or a 5xx keeps it, and the page shows the problem.
       const refused = error instanceof ApiError && (error.status === 401 || error.status === 403);
@@ -379,19 +402,23 @@ export function App(): ReactNode {
                 <IdentityClientProvider client={phase.platform}>
                   <TenantsClientProvider client={phase.platform}>
                     <AuditClientProvider client={phase.platform}>
-                      <Shell
-                        registry={registry}
-                        access={phase.access}
-                        path={path}
-                        search={search}
-                        onNavigate={navigate}
-                        title="Eolent sales invoicing"
-                        actions={preferences}
-                        user={phase.session.getUser()}
-                        onSignOut={() => {
-                          void signOut();
-                        }}
-                      />
+                      <ApprovalsClientProvider client={phase.approvals}>
+                        <PersonContext value={phase.person}>
+                          <Shell
+                            registry={registry}
+                            access={phase.access}
+                            path={path}
+                            search={search}
+                            onNavigate={navigate}
+                            title="Eolent sales invoicing"
+                            actions={preferences}
+                            user={phase.session.getUser()}
+                            onSignOut={() => {
+                              void signOut();
+                            }}
+                          />
+                        </PersonContext>
+                      </ApprovalsClientProvider>
                     </AuditClientProvider>
                   </TenantsClientProvider>
                 </IdentityClientProvider>
