@@ -10,7 +10,7 @@ export interface paths {
         /** The delegations of the calling person that have not ended (everyone's with the manage permission). */
         get: operations["approvalsDelegationsList"];
         put?: never;
-        /** Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). */
+        /** Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). Answers 422 when the delegation is not valid. */
         post: operations["approvalsDelegationsCreate"];
         delete?: never;
         options?: never;
@@ -394,6 +394,77 @@ export interface paths {
         put: operations["invoicingCustomerSettingsPut"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The departments of the current tenant, newest first. */
+        get: operations["identityDepartmentsList"];
+        put?: never;
+        /** Create a department. The name is unique in the tenant, in any case. */
+        post: operations["identityDepartmentsCreate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/{departmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One department of the current tenant. */
+        get: operations["identityDepartmentsGet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Rename a department or switch it on or off (JSON Merge Patch). A department is never deleted. */
+        patch: operations["identityDepartmentsUpdate"];
+        trace?: never;
+    };
+    "/api/v1/departments/{departmentId}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The users that belong to a department. */
+        get: operations["identityDepartmentsMembersList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/{departmentId}/members/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Make a user a member of a department. A user that is a member already is left as it is. */
+        put: operations["identityDepartmentsMembersAdd"];
+        post?: never;
+        /** Take a user out of a department. A user that is not a member changes nothing. */
+        delete: operations["identityDepartmentsMembersRemove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1030,6 +1101,23 @@ export interface paths {
         };
         /** What the current caller may do in the current tenant: the permissions and the features. */
         get: operations["identityMeAccessGet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The active departments of the caller. */
+        get: operations["identityMeDepartmentsList"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1989,7 +2077,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The users of the current tenant, newest first; filter[status]=invited, active or disabled; q searches e-mail address and display name. */
+        /** The users of the current tenant, newest first; filter[status]=invited, active or disabled; filter[awaitingMove]=true lists the users still bound to the former issuer while a change of identity provider is under way; q searches e-mail address and display name. */
         get: operations["identityUsersList"];
         put?: never;
         /** Invite a user: the person signs in at the identity provider with this e-mail address and is bound to the invitation. */
@@ -2046,6 +2134,23 @@ export interface paths {
         put?: never;
         /** Enable a disabled user again. Enabling an enabled user changes nothing. */
         post: operations["identityUsersEnable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{userId}/actions/reset-sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+        post: operations["identityUsersResetSignIn"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2162,7 +2267,10 @@ export interface operations {
     approvalsDelegationsCreate: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2182,7 +2290,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). */
+            /** @description Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). Answers 422 when the delegation is not valid. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -2232,8 +2340,17 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). */
+            /** @description The Idempotency-Key was used with a different request. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2778,7 +2895,10 @@ export interface operations {
     approvalsRequestsDecide: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 requestId: string;
             };
@@ -2893,12 +3013,33 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            /** @description The Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     approvalsRequestsWithdraw: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 requestId: string;
             };
@@ -2951,6 +3092,24 @@ export interface operations {
             };
             /** @description The requester takes a pending request back. Answers 409 when it is final. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5035,6 +5194,532 @@ export interface operations {
             };
         };
     };
+    identityDepartmentsList: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                sort?: string;
+                includeTotal?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The departments of the current tenant, newest first. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            isActive: boolean;
+                            version: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        }[];
+                        nextCursor: string | null;
+                        /** @default null */
+                        totalCount?: number | null;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsCreate: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Create a department. The name is unique in the tenant, in any case. */
+            201: {
+                headers: {
+                    /** @description The strong entity tag of the resource: its version in double quotes. */
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        isActive: boolean;
+                        version: string;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Create a department. The name is unique in the tenant, in any case. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsGet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One department of the current tenant. */
+            200: {
+                headers: {
+                    /** @description The strong entity tag of the resource: its version in double quotes. */
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        isActive: boolean;
+                        version: string;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsUpdate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The version of the resource this change is based on, as a strong entity tag: the ETag of the resource. */
+                "If-Match": string;
+            };
+            path: {
+                departmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/merge-patch+json": {
+                    /** @default null */
+                    name?: string | null;
+                    /** @default null */
+                    isActive?: boolean | null;
+                };
+                "application/json": {
+                    /** @default null */
+                    name?: string | null;
+                    /** @default null */
+                    isActive?: boolean | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Rename a department or switch it on or off (JSON Merge Patch). A department is never deleted. */
+            200: {
+                headers: {
+                    /** @description The strong entity tag of the resource: its version in double quotes. */
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        isActive: boolean;
+                        version: string;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rename a department or switch it on or off (JSON Merge Patch). A department is never deleted. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description If-Match does not match the current version of the resource. */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description If-Match is required and missing. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsMembersList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The users that belong to a department. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            email: string;
+                            displayName: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsMembersAdd: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Make a user a member of a department. A user that is a member already is left as it is. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityDepartmentsMembersRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departmentId: string;
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Take a user out of a department. A user that is not a member changes nothing. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     identityGroupMappingGet: {
         parameters: {
             query?: never;
@@ -5059,9 +5744,9 @@ export interface operations {
                             role: string;
                             scope: string;
                             holders: number;
-                            tenantsWithoutRole: number | null;
+                            tenantsWithoutRole?: number | null;
                             /** Format: date-time */
-                            lastSeenAt: string | null;
+                            lastSeenAt?: string | null;
                         }[];
                         unmappedGroups: {
                             name: string;
@@ -5074,16 +5759,16 @@ export interface operations {
                             claim: string;
                             count: number;
                             /** Format: date-time */
-                            lastSeenAt: string | null;
+                            lastSeenAt?: string | null;
                         };
-                        externalGrants: {
+                        externalGrants?: {
                             resource: string;
                             verb: string;
                             scope: string;
                             grants: string[];
                             answers: number;
                             /** Format: date-time */
-                            lastAllowedAt: string | null;
+                            lastAllowedAt?: string | null;
                         }[] | null;
                     };
                 };
@@ -5311,11 +5996,11 @@ export interface operations {
                             id: string;
                             job: string;
                             /** Format: uuid */
-                            tenantId: string | null;
+                            tenantId?: string | null;
                             /** Format: date-time */
                             scheduledAt: string;
                             trigger: string;
-                            startedBy: {
+                            startedBy?: {
                                 type: string;
                                 /** Format: uuid */
                                 id: string | null;
@@ -5323,13 +6008,13 @@ export interface operations {
                             status: string;
                             attempt: number;
                             /** Format: date-time */
-                            startedAt: string | null;
+                            startedAt?: string | null;
                             /** Format: date-time */
-                            finishedAt: string | null;
+                            finishedAt?: string | null;
                             /** Format: date-time */
-                            nextAttemptAt: string | null;
-                            error: string | null;
-                            traceparent: string | null;
+                            nextAttemptAt?: string | null;
+                            error?: string | null;
+                            traceparent?: string | null;
                         }[];
                         nextCursor: string | null;
                         /** @default null */
@@ -5388,11 +6073,11 @@ export interface operations {
                         id: string;
                         job: string;
                         /** Format: uuid */
-                        tenantId: string | null;
+                        tenantId?: string | null;
                         /** Format: date-time */
                         scheduledAt: string;
                         trigger: string;
-                        startedBy: {
+                        startedBy?: {
                             type: string;
                             /** Format: uuid */
                             id: string | null;
@@ -5400,13 +6085,13 @@ export interface operations {
                         status: string;
                         attempt: number;
                         /** Format: date-time */
-                        startedAt: string | null;
+                        startedAt?: string | null;
                         /** Format: date-time */
-                        finishedAt: string | null;
+                        finishedAt?: string | null;
                         /** Format: date-time */
-                        nextAttemptAt: string | null;
-                        error: string | null;
-                        traceparent: string | null;
+                        nextAttemptAt?: string | null;
+                        error?: string | null;
+                        traceparent?: string | null;
                     };
                 };
             };
@@ -5466,16 +6151,16 @@ export interface operations {
                     "application/json": {
                         items: {
                             name: string;
-                            displayName: string | null;
-                            description: string | null;
+                            displayName?: string | null;
+                            description?: string | null;
                             tenancy: string;
-                            schedule: {
+                            schedule?: {
                                 cron: string;
                                 timeZone: string;
-                                calendar: string | null;
+                                calendar?: string | null;
                             } | null;
                             /** Format: date-time */
-                            nextOccurrenceAt: string | null;
+                            nextOccurrenceAt?: string | null;
                             paused: boolean;
                             canBeStarted: boolean;
                         }[];
@@ -5522,16 +6207,16 @@ export interface operations {
                 content: {
                     "application/json": {
                         name: string;
-                        displayName: string | null;
-                        description: string | null;
+                        displayName?: string | null;
+                        description?: string | null;
                         tenancy: string;
-                        schedule: {
+                        schedule?: {
                             cron: string;
                             timeZone: string;
-                            calendar: string | null;
+                            calendar?: string | null;
                         } | null;
                         /** Format: date-time */
-                        nextOccurrenceAt: string | null;
+                        nextOccurrenceAt?: string | null;
                         paused: boolean;
                         canBeStarted: boolean;
                     };
@@ -5594,16 +6279,16 @@ export interface operations {
                 content: {
                     "application/json": {
                         name: string;
-                        displayName: string | null;
-                        description: string | null;
+                        displayName?: string | null;
+                        description?: string | null;
                         tenancy: string;
-                        schedule: {
+                        schedule?: {
                             cron: string;
                             timeZone: string;
-                            calendar: string | null;
+                            calendar?: string | null;
                         } | null;
                         /** Format: date-time */
-                        nextOccurrenceAt: string | null;
+                        nextOccurrenceAt?: string | null;
                         paused: boolean;
                         canBeStarted: boolean;
                     };
@@ -5669,11 +6354,11 @@ export interface operations {
                         id: string;
                         job: string;
                         /** Format: uuid */
-                        tenantId: string | null;
+                        tenantId?: string | null;
                         /** Format: date-time */
                         scheduledAt: string;
                         trigger: string;
-                        startedBy: {
+                        startedBy?: {
                             type: string;
                             /** Format: uuid */
                             id: string | null;
@@ -5681,13 +6366,13 @@ export interface operations {
                         status: string;
                         attempt: number;
                         /** Format: date-time */
-                        startedAt: string | null;
+                        startedAt?: string | null;
                         /** Format: date-time */
-                        finishedAt: string | null;
+                        finishedAt?: string | null;
                         /** Format: date-time */
-                        nextAttemptAt: string | null;
-                        error: string | null;
-                        traceparent: string | null;
+                        nextAttemptAt?: string | null;
+                        error?: string | null;
+                        traceparent?: string | null;
                     };
                 };
             };
@@ -5758,10 +6443,10 @@ export interface operations {
                             name: string;
                             valueType: string;
                             scope: string;
-                            value: unknown;
+                            value?: unknown;
                             isSet: boolean;
                             /** Format: date-time */
-                            updatedAt: string | null;
+                            updatedAt?: string | null;
                         }[];
                         nextCursor: string | null;
                     };
@@ -5808,10 +6493,10 @@ export interface operations {
                         name: string;
                         valueType: string;
                         scope: string;
-                        value: unknown;
+                        value?: unknown;
                         isSet: boolean;
                         /** Format: date-time */
-                        updatedAt: string | null;
+                        updatedAt?: string | null;
                     };
                 };
             };
@@ -5880,10 +6565,10 @@ export interface operations {
                         name: string;
                         valueType: string;
                         scope: string;
-                        value: unknown;
+                        value?: unknown;
                         isSet: boolean;
                         /** Format: date-time */
-                        updatedAt: string | null;
+                        updatedAt?: string | null;
                     };
                 };
             };
@@ -8496,11 +9181,11 @@ export interface operations {
                             id: string;
                             job: string;
                             /** Format: uuid */
-                            tenantId: string | null;
+                            tenantId?: string | null;
                             /** Format: date-time */
                             scheduledAt: string;
                             trigger: string;
-                            startedBy: {
+                            startedBy?: {
                                 type: string;
                                 /** Format: uuid */
                                 id: string | null;
@@ -8508,13 +9193,13 @@ export interface operations {
                             status: string;
                             attempt: number;
                             /** Format: date-time */
-                            startedAt: string | null;
+                            startedAt?: string | null;
                             /** Format: date-time */
-                            finishedAt: string | null;
+                            finishedAt?: string | null;
                             /** Format: date-time */
-                            nextAttemptAt: string | null;
-                            error: string | null;
-                            traceparent: string | null;
+                            nextAttemptAt?: string | null;
+                            error?: string | null;
+                            traceparent?: string | null;
                         }[];
                         nextCursor: string | null;
                         /** @default null */
@@ -8573,11 +9258,11 @@ export interface operations {
                         id: string;
                         job: string;
                         /** Format: uuid */
-                        tenantId: string | null;
+                        tenantId?: string | null;
                         /** Format: date-time */
                         scheduledAt: string;
                         trigger: string;
-                        startedBy: {
+                        startedBy?: {
                             type: string;
                             /** Format: uuid */
                             id: string | null;
@@ -8585,13 +9270,13 @@ export interface operations {
                         status: string;
                         attempt: number;
                         /** Format: date-time */
-                        startedAt: string | null;
+                        startedAt?: string | null;
                         /** Format: date-time */
-                        finishedAt: string | null;
+                        finishedAt?: string | null;
                         /** Format: date-time */
-                        nextAttemptAt: string | null;
-                        error: string | null;
-                        traceparent: string | null;
+                        nextAttemptAt?: string | null;
+                        error?: string | null;
+                        traceparent?: string | null;
                     };
                 };
             };
@@ -8651,16 +9336,16 @@ export interface operations {
                     "application/json": {
                         items: {
                             name: string;
-                            displayName: string | null;
-                            description: string | null;
+                            displayName?: string | null;
+                            description?: string | null;
                             tenancy: string;
-                            schedule: {
+                            schedule?: {
                                 cron: string;
                                 timeZone: string;
-                                calendar: string | null;
+                                calendar?: string | null;
                             } | null;
                             /** Format: date-time */
-                            nextOccurrenceAt: string | null;
+                            nextOccurrenceAt?: string | null;
                             paused: boolean;
                             canBeStarted: boolean;
                         }[];
@@ -8716,16 +9401,16 @@ export interface operations {
                 content: {
                     "application/json": {
                         name: string;
-                        displayName: string | null;
-                        description: string | null;
+                        displayName?: string | null;
+                        description?: string | null;
                         tenancy: string;
-                        schedule: {
+                        schedule?: {
                             cron: string;
                             timeZone: string;
-                            calendar: string | null;
+                            calendar?: string | null;
                         } | null;
                         /** Format: date-time */
-                        nextOccurrenceAt: string | null;
+                        nextOccurrenceAt?: string | null;
                         paused: boolean;
                         canBeStarted: boolean;
                     };
@@ -8788,16 +9473,16 @@ export interface operations {
                 content: {
                     "application/json": {
                         name: string;
-                        displayName: string | null;
-                        description: string | null;
+                        displayName?: string | null;
+                        description?: string | null;
                         tenancy: string;
-                        schedule: {
+                        schedule?: {
                             cron: string;
                             timeZone: string;
-                            calendar: string | null;
+                            calendar?: string | null;
                         } | null;
                         /** Format: date-time */
-                        nextOccurrenceAt: string | null;
+                        nextOccurrenceAt?: string | null;
                         paused: boolean;
                         canBeStarted: boolean;
                     };
@@ -8866,11 +9551,11 @@ export interface operations {
                         id: string;
                         job: string;
                         /** Format: uuid */
-                        tenantId: string | null;
+                        tenantId?: string | null;
                         /** Format: date-time */
                         scheduledAt: string;
                         trigger: string;
-                        startedBy: {
+                        startedBy?: {
                             type: string;
                             /** Format: uuid */
                             id: string | null;
@@ -8878,13 +9563,13 @@ export interface operations {
                         status: string;
                         attempt: number;
                         /** Format: date-time */
-                        startedAt: string | null;
+                        startedAt?: string | null;
                         /** Format: date-time */
-                        finishedAt: string | null;
+                        finishedAt?: string | null;
                         /** Format: date-time */
-                        nextAttemptAt: string | null;
-                        error: string | null;
-                        traceparent: string | null;
+                        nextAttemptAt?: string | null;
+                        error?: string | null;
+                        traceparent?: string | null;
                     };
                 };
             };
@@ -9013,6 +9698,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityMeDepartmentsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The active departments of the caller. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                        }[];
+                    };
+                };
             };
             /** @description The request is malformed or fails validation, or a tenant is required. */
             400: {
@@ -14341,10 +15079,10 @@ export interface operations {
                             name: string;
                             valueType: string;
                             scope: string;
-                            value: unknown;
+                            value?: unknown;
                             isSet: boolean;
                             /** Format: date-time */
-                            updatedAt: string | null;
+                            updatedAt?: string | null;
                         }[];
                         nextCursor: string | null;
                     };
@@ -14400,10 +15138,10 @@ export interface operations {
                         name: string;
                         valueType: string;
                         scope: string;
-                        value: unknown;
+                        value?: unknown;
                         isSet: boolean;
                         /** Format: date-time */
-                        updatedAt: string | null;
+                        updatedAt?: string | null;
                     };
                 };
             };
@@ -14472,10 +15210,10 @@ export interface operations {
                         name: string;
                         valueType: string;
                         scope: string;
-                        value: unknown;
+                        value?: unknown;
                         isSet: boolean;
                         /** Format: date-time */
-                        updatedAt: string | null;
+                        updatedAt?: string | null;
                     };
                 };
             };
@@ -16182,7 +16920,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The users of the current tenant, newest first; filter[status]=invited, active or disabled; q searches e-mail address and display name. */
+            /** @description The users of the current tenant, newest first; filter[status]=invited, active or disabled; filter[awaitingMove]=true lists the users still bound to the former issuer while a change of identity provider is under way; q searches e-mail address and display name. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -16204,6 +16942,7 @@ export interface operations {
                             createdAt: string;
                             /** Format: date-time */
                             updatedAt: string;
+                            awaitingMove: boolean;
                         }[];
                         nextCursor: string | null;
                         /** @default null */
@@ -16285,6 +17024,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };
@@ -16369,6 +17109,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };
@@ -16456,6 +17197,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };
@@ -16549,6 +17291,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };
@@ -16624,6 +17367,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };
@@ -16656,6 +17400,98 @@ export interface operations {
             };
             /** @description The resource does not exist or is not visible to the caller. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    identityUsersResetSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @default null */
+                    email?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+            200: {
+                headers: {
+                    /** @description The strong entity tag of the resource: its version in double quotes. */
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        email: string;
+                        displayName: string | null;
+                        status: string;
+                        source: string;
+                        roleIds: string[];
+                        /** Format: date-time */
+                        lastSeenAt: string | null;
+                        version: string;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                        awaitingMove: boolean;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16700,6 +17536,7 @@ export interface operations {
                         createdAt: string;
                         /** Format: date-time */
                         updatedAt: string;
+                        awaitingMove: boolean;
                     };
                 };
             };

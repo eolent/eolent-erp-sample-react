@@ -4,6 +4,7 @@ export interface SortableProperties {
   "/api/v1/approvals/requests": "createdAt";
   "/api/v1/audit-logs": "occurredAt";
   "/api/v1/companies": "createdAt";
+  "/api/v1/departments": "createdAt";
   "/api/v1/host-job-runs": "scheduledAt";
   "/api/v1/host/operators": "createdAt";
   "/api/v1/host/roles": "createdAt";
