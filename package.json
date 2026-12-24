@@ -32,13 +32,13 @@
     "e2e:screenshots:update": "bash scripts/e2e-screenshots.sh --update-snapshots"
   },
   "dependencies": {
-    "@eolent/approvals": "0.2.0-alpha.13",
+    "@eolent/approvals": "0.2.0-alpha.15",
     "@eolent/api-client": "0.2.0-alpha.15",
     "@eolent/audit": "0.2.0-alpha.15",
     "@eolent/core": "0.2.0-alpha.15",
     "@eolent/identity": "0.2.0-alpha.15",
-    "@eolent/invoicing": "0.2.0-alpha.13",
-    "@eolent/parties": "0.2.0-alpha.13",
+    "@eolent/invoicing": "0.2.0-alpha.15",
+    "@eolent/parties": "0.2.0-alpha.15",
     "@eolent/shell": "0.2.0-alpha.15",
     "@eolent/tenants": "0.2.0-alpha.15",
     "@eolent/ui": "0.2.0-alpha.15",
