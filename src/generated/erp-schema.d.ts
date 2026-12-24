@@ -1622,7 +1622,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The roles of the current tenant, newest first, with their permissions. */
+        /** The roles of the current tenant, newest first, with their permissions; the built-in Everyone role (isEveryone, read-only, held by every active user) is the last item. */
         get: operations["identityRolesList"];
         put?: never;
         /** Create a role with no permissions. */
@@ -1644,11 +1644,11 @@ export interface paths {
         get: operations["identityRolesGet"];
         put?: never;
         post?: never;
-        /** Delete a role nobody holds. The administrator role cannot be deleted. */
+        /** Delete a role nobody holds. The administrator role and the Everyone role cannot be deleted. */
         delete: operations["identityRolesDelete"];
         options?: never;
         head?: never;
-        /** Rename a role or change its description (JSON Merge Patch). The administrator role cannot be changed. */
+        /** Rename a role or change its description (JSON Merge Patch). The administrator role and the Everyone role cannot be changed. */
         patch: operations["identityRolesUpdate"];
         trace?: never;
     };
@@ -2149,7 +2149,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+        /** Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address hands the person to whoever controls it and needs the permission Identity.Users.ResetSignIn.NewAddress, which the tenant administrator role holds. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
         post: operations["identityUsersResetSignIn"];
         delete?: never;
         options?: never;
@@ -2340,7 +2340,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description The Idempotency-Key was used with a different request. */
+            /** @description Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). Answers 422 when the delegation is not valid. Also answered when the Idempotency-Key was used with a different request. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2769,7 +2769,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description The Idempotency-Key was used with a different request. */
+            /** @description Start an approval request for a record. Answers 409 when the record already has a pending request of the flow and 422 when a step has nobody to decide. Also answered when the Idempotency-Key was used with a different request. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -13490,7 +13490,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The roles of the current tenant, newest first, with their permissions. */
+            /** @description The roles of the current tenant, newest first, with their permissions; the built-in Everyone role (isEveryone, read-only, held by every active user) is the last item. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -13503,6 +13503,7 @@ export interface operations {
                             name: string;
                             description: string | null;
                             isAdministrator: boolean;
+                            isEveryone: boolean;
                             permissions: string[];
                             version: string;
                             /** Format: date-time */
@@ -13579,6 +13580,7 @@ export interface operations {
                         name: string;
                         description: string | null;
                         isAdministrator: boolean;
+                        isEveryone: boolean;
                         permissions: string[];
                         version: string;
                         /** Format: date-time */
@@ -13660,6 +13662,7 @@ export interface operations {
                         name: string;
                         description: string | null;
                         isAdministrator: boolean;
+                        isEveryone: boolean;
                         permissions: string[];
                         version: string;
                         /** Format: date-time */
@@ -13718,7 +13721,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Delete a role nobody holds. The administrator role cannot be deleted. */
+            /** @description Delete a role nobody holds. The administrator role and the Everyone role cannot be deleted. */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -13788,7 +13791,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Rename a role or change its description (JSON Merge Patch). The administrator role cannot be changed. */
+            /** @description Rename a role or change its description (JSON Merge Patch). The administrator role and the Everyone role cannot be changed. */
             200: {
                 headers: {
                     /** @description The strong entity tag of the resource: its version in double quotes. */
@@ -13802,6 +13805,7 @@ export interface operations {
                         name: string;
                         description: string | null;
                         isAdministrator: boolean;
+                        isEveryone: boolean;
                         permissions: string[];
                         version: string;
                         /** Format: date-time */
@@ -13898,6 +13902,7 @@ export interface operations {
                         name: string;
                         description: string | null;
                         isAdministrator: boolean;
+                        isEveryone: boolean;
                         permissions: string[];
                         version: string;
                         /** Format: date-time */
@@ -17427,7 +17432,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address hands the person to whoever controls it and needs the permission Identity.Users.ResetSignIn.NewAddress, which the tenant administrator role holds. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
             200: {
                 headers: {
                     /** @description The strong entity tag of the resource: its version in double quotes. */
@@ -17490,7 +17495,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address (a tenant administrator only) hands the person to whoever controls it. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
+            /** @description Take a user's issuer and subject away and invite the user again, with the same id and roles; the person accepts the invitation by a verified address as anybody does. An optional new email address hands the person to whoever controls it and needs the permission Identity.Users.ResetSignIn.NewAddress, which the tenant administrator role holds. The caller must hold every permission the user's roles give. Refused with 409 Identity.Users.ResetSelf for oneself, Identity.Users.ResetDisabled for a disabled user, Identity.Roles.LastAdministrator for the last active administrator and Identity.Users.EmailTaken for an address another user has. */
             409: {
                 headers: {
                     [name: string]: unknown;
