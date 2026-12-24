@@ -2340,7 +2340,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Let another person decide for the calling person from a day to a day (for another delegator with the manage permission). Answers 422 when the delegation is not valid. Also answered when the Idempotency-Key was used with a different request. */
+            /** @description Answers 422 when the delegation is not valid. Also answered when the Idempotency-Key was used with a different request. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2760,7 +2760,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Start an approval request for a record. Answers 409 when the record already has a pending request of the flow and 422 when a step has nobody to decide. */
+            /** @description Answers 409 when the record already has a pending request of the flow. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -2769,7 +2769,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Start an approval request for a record. Answers 409 when the record already has a pending request of the flow and 422 when a step has nobody to decide. Also answered when the Idempotency-Key was used with a different request. */
+            /** @description Answers 422 when a step has nobody to decide. Also answered when the Idempotency-Key was used with a different request. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3004,7 +3004,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Approve or reject the current step as the calling person. Answers 403 for an agent, for the requester (four-eyes) and for anyone who is not an approver; 409 when the step is no longer the current one. */
+            /** @description Answers 409 when the step is no longer the current one. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -3090,7 +3090,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description The requester takes a pending request back. Answers 409 when it is final. */
+            /** @description Answers 409 when the request is final. */
             409: {
                 headers: {
                     [name: string]: unknown;
