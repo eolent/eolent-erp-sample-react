@@ -300,3 +300,32 @@ test("a purchase request goes through two approvers and the requester is told by
   await expect.poll(() => mailTo("ann@alpha.example", `Rejected: ${small}, 10000 CZK`)).toBe(true);
   await expect.poll(() => mailTo("bob@alpha.example", `Approval needed: ${big}, 80000 CZK`)).toBe(true);
 });
+
+// The sales story of @eolent/crm, with the data the backend seeds in tenant A: a lead that is still worked, a deal in negotiation, and a won deal whose draft invoice the backend made. The leads, the deals and the pipeline
+// board are the screens of the add-on; the invoice is Invoicing's.
+test("leads, deals and the pipeline board show the seeded story, and the won deal has a draft invoice", async ({
+  page,
+}) => {
+  await signInAs(page, "tenant a");
+
+  await open(page, "Leads");
+  await expect(page.getByRole("heading", { name: "Leads", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ada Lovelace" })).toBeVisible();
+
+  // The board has a column per open stage: Alan's deal is in negotiation, Grace's is won and so not on it.
+  await open(page, "Pipeline board");
+  await expect(page.getByRole("heading", { name: "Pipeline board", exact: true })).toBeVisible();
+  await expect(page.getByText("Enigma Solutions: support contract")).toBeVisible();
+  await expect(page.getByText("Compiler Works: annual licence")).toHaveCount(0);
+
+  // The deals list has both; the won deal's page opens with its timeline.
+  await open(page, "Deals");
+  await expect(page.getByRole("link", { name: "Enigma Solutions: support contract" })).toBeVisible();
+  await page.getByRole("link", { name: "Compiler Works: annual licence" }).click();
+  await expect(page.getByRole("heading", { name: "Compiler Works: annual licence" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Timeline" })).toBeVisible();
+
+  // The end of the story: a draft invoice for the company of the won deal (made by the backend when the deal was won).
+  await open(page, "Invoices");
+  await expect(page.getByRole("row").filter({ hasText: "Compiler Works s.r.o." }).first()).toBeVisible();
+});

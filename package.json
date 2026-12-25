@@ -2,7 +2,7 @@
   "name": "eolent-erp-sample-react",
   "version": "0.0.0",
   "private": true,
-  "description": "A sales-invoicing application on Eolent: the shell with the Parties and Invoicing add-ons and the platform modules (identity, tenants, audit), built from the published npm packages against the sample backend eolent-erp-sample-dotnet. Never published.",
+  "description": "A sales-invoicing application on Eolent: the shell with the Parties, Invoicing, Approvals and CRM add-ons and the platform modules (identity, tenants, audit), built from the published npm packages against the sample backend eolent-erp-sample-dotnet. Never published.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -36,6 +36,7 @@
     "@eolent/api-client": "0.2.0-alpha.15",
     "@eolent/audit": "0.2.0-alpha.15",
     "@eolent/core": "0.2.0-alpha.15",
+    "@eolent/crm": "0.2.0-alpha.15",
     "@eolent/identity": "0.2.0-alpha.15",
     "@eolent/invoicing": "0.2.0-alpha.15",
     "@eolent/parties": "0.2.0-alpha.15",

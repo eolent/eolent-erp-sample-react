@@ -4,6 +4,13 @@ export interface SortableProperties {
   "/api/v1/approvals/requests": "createdAt";
   "/api/v1/audit-logs": "occurredAt";
   "/api/v1/companies": "createdAt";
+  "/api/v1/crm/activities": "at";
+  "/api/v1/crm/leads": "createdAt";
+  "/api/v1/crm/mail/review": "sentAt";
+  "/api/v1/crm/opportunities": "createdAt";
+  "/api/v1/crm/signals": "occurredAt";
+  "/api/v1/crm/suppressions": "addedAt";
+  "/api/v1/crm/timeline": "at";
   "/api/v1/departments": "createdAt";
   "/api/v1/host-job-runs": "scheduledAt";
   "/api/v1/host/operators": "createdAt";
