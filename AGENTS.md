@@ -4,7 +4,7 @@ Guidance for AI coding agents (and humans) working in this repository.
 
 ## What this repository is
 
-A sample application on the published `@eolent/*` npm packages: the sales-invoicing app (`src`, Vite and React) with the Parties and Invoicing add-ons. It is the frontend of `eolent-erp-sample-dotnet`. It is an application, not a package: nothing here is published, and it must use only what a customer's application could use (the published packages, no workspace links to the kit or to the add-ons).
+A sample application on the published `@eolent/*` npm packages: the sales-invoicing app (`src`, Vite and React) with the Parties, Invoicing, Approvals and CRM add-ons. It is the frontend of `eolent-erp-sample-dotnet`. It is an application, not a package: nothing here is published, and it must use only what a customer's application could use (the published packages, no workspace links to the kit or to the add-ons).
 
 ## Layout
 

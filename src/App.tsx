@@ -13,6 +13,7 @@ import {
   createApprovalsClient,
 } from "@eolent/approvals";
 import { AuditClientProvider, auditMessages, auditModule } from "@eolent/audit";
+import { CrmClientProvider, createCrmClient, crmMessages, crmModule } from "@eolent/crm";
 import { IdentityClientProvider, identityMessages, identityModule } from "@eolent/identity";
 import { InvoicingClientProvider, invoicingMessages, invoicingModule } from "@eolent/invoicing";
 import { PartiesClientProvider, partiesMessages, partiesModule } from "@eolent/parties";
@@ -56,6 +57,8 @@ import {
 const registry = createModuleRegistry<ComponentType>();
 registry.register(partiesModule());
 registry.register(invoicingModule());
+// Leads and deals: the screens of @eolent/crm (leads, deals and the pipeline board, with the timeline on each record, tasks, reports and the settings). A won deal ends in a draft invoice of Invoicing (the backend makes it).
+registry.register(crmModule());
 // Purchase requests and their approvals: the application's own page (purchases.tsx) and the screens of @eolent/approvals (My approvals, delegations, flows).
 registry.register(purchasesModule());
 registry.register(approvalsModule());
@@ -66,6 +69,7 @@ registry.register(auditModule());
 const catalog = createMessageCatalog();
 catalog.register("parties", partiesMessages);
 catalog.register("invoicing", invoicingMessages);
+catalog.register("crm", crmMessages);
 catalog.register("purchases", purchasesMessages);
 catalog.register("approvals", approvalsMessages);
 catalog.register("identity", identityMessages);
@@ -216,6 +220,7 @@ type Phase =
       client: ReturnType<typeof createErpClient>;
       platform: Client;
       approvals: ReturnType<typeof createApprovalsClient>;
+      crm: ReturnType<typeof createCrmClient>;
       person: { readonly name: string; readonly id: string; readonly token: string };
     };
 
@@ -302,10 +307,16 @@ export function App(): ReactNode {
         getTenant: () => tenant,
         getLanguage: () => cultureRef.current,
       });
+      const crm = createCrmClient({
+        baseUrl: "",
+        getToken: session.getToken,
+        getTenant: () => tenant,
+        getLanguage: () => cultureRef.current,
+      });
       const id = subjectOf(token);
       const person = { name: id, id, token };
       writePreference(browserStore("session"), preferenceKeys.token, token);
-      setPhase({ kind: "ready", access, session, client, platform, approvals, person });
+      setPhase({ kind: "ready", access, session, client, platform, approvals, crm, person });
     } catch (error) {
       // Only a refusal of the token drops it: one kept from an earlier visit is expired or from another backend run (the sample issues new ones at every start), so the page asks again, quietly. A network failure or a 5xx keeps it, and the page shows the problem.
       const refused = error instanceof ApiError && (error.status === 401 || error.status === 403);
@@ -403,21 +414,23 @@ export function App(): ReactNode {
                   <TenantsClientProvider client={phase.platform}>
                     <AuditClientProvider client={phase.platform}>
                       <ApprovalsClientProvider client={phase.approvals}>
-                        <PersonContext value={phase.person}>
-                          <Shell
-                            registry={registry}
-                            access={phase.access}
-                            path={path}
-                            search={search}
-                            onNavigate={navigate}
-                            title="Eolent sales invoicing"
-                            actions={preferences}
-                            user={phase.session.getUser()}
-                            onSignOut={() => {
-                              void signOut();
-                            }}
-                          />
-                        </PersonContext>
+                        <CrmClientProvider client={phase.crm}>
+                          <PersonContext value={phase.person}>
+                            <Shell
+                              registry={registry}
+                              access={phase.access}
+                              path={path}
+                              search={search}
+                              onNavigate={navigate}
+                              title="Eolent sales invoicing"
+                              actions={preferences}
+                              user={phase.session.getUser()}
+                              onSignOut={() => {
+                                void signOut();
+                              }}
+                            />
+                          </PersonContext>
+                        </CrmClientProvider>
                       </ApprovalsClientProvider>
                     </AuditClientProvider>
                   </TenantsClientProvider>

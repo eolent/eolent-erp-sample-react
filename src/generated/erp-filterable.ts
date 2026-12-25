@@ -4,6 +4,12 @@ export interface FilterableProperties {
   "/api/v1/approvals/requests": "state" | "flow" | "subject.module" | "subject.entityType" | "subject.entityId";
   "/api/v1/audit-logs": "occurredAt" | "actor.id" | "actor.type" | "onBehalfOf.id" | "kind" | "outcome" | "operation" | "resource.type" | "resource.id" | "traceId";
   "/api/v1/companies": "status";
+  "/api/v1/crm/activities": "kind" | "owner" | "state" | "record";
+  "/api/v1/crm/leads": "status" | "owner" | "source";
+  "/api/v1/crm/opportunities": "pipeline" | "stage" | "state" | "owner" | "company" | "person" | "flagged";
+  "/api/v1/crm/signals": "kind" | "record";
+  "/api/v1/crm/suppressions": "address";
+  "/api/v1/crm/timeline": "record";
   "/api/v1/host-job-runs": "job" | "status" | "scheduledAt";
   "/api/v1/invoices": "sellerId" | "customerCompanyId" | "status" | "issuedFrom" | "issuedTo";
   "/api/v1/job-runs": "job" | "status" | "scheduledAt";
