@@ -1,3 +1,4 @@
+import { chooseCulture } from "@eolent/shell";
 import type { ThemeMode } from "@eolent/ui";
 
 /** The part of the Web Storage interface the preferences need, so a test passes a fake and a browser passes `localStorage`. */
@@ -12,9 +13,6 @@ export const preferenceKeys = {
   culture: "eolent.erp.culture",
   theme: "eolent.erp.theme",
 } as const;
-
-export const cultures = ["en", "cs"] as const;
-export type Culture = (typeof cultures)[number];
 
 const themes: readonly ThemeMode[] = ["light", "dark", "system"];
 
@@ -49,23 +47,9 @@ export function readTheme(store: PreferenceStore | undefined): ThemeMode {
   return themes.find((theme) => theme === value) ?? "system";
 }
 
-/** The saved culture, else the first language of the browser when the application has it, else English. */
-export function readCulture(
-  store: PreferenceStore | undefined,
-  browserLanguages: readonly string[],
-): Culture {
-  const saved = readPreference(store, preferenceKeys.culture);
-  const fromSaved = cultures.find((culture) => culture === saved);
-  if (fromSaved !== undefined) {
-    return fromSaved;
-  }
-  for (const language of browserLanguages) {
-    const found = cultures.find((culture) => language.toLowerCase().split("-")[0] === culture);
-    if (found !== undefined) {
-      return found;
-    }
-  }
-  return "en";
+/** The saved culture, else the first language of the browser that the application has (one of the languages of the kit: `pt-BR` finds Brazilian Portuguese, `zh-TW` is not matched to Simplified Chinese), else English. */
+export function readCulture(store: PreferenceStore | undefined, browserLanguages: readonly string[]): string {
+  return chooseCulture(readPreference(store, preferenceKeys.culture) ?? null, browserLanguages);
 }
 
 /** The storage of the browser, or `undefined` where reaching it throws. */

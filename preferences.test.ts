@@ -57,8 +57,11 @@ describe("preferences", () => {
 
   it("prefers the saved culture, then the language of the browser, then English", () => {
     const store = memoryStore();
-    expect(readCulture(store, ["fr-FR", "cs-CZ"])).toBe("cs");
-    expect(readCulture(store, ["de"])).toBe("en");
+    expect(readCulture(store, ["sv-SE", "cs-CZ"])).toBe("cs");
+    expect(readCulture(store, ["pt-BR"])).toBe("pt-BR");
+    expect(readCulture(store, ["de-AT"])).toBe("de");
+    expect(readCulture(store, ["zh-TW"])).toBe("en");
+    expect(readCulture(store, ["sv"])).toBe("en");
     writePreference(store, preferenceKeys.culture, "en");
     expect(readCulture(store, ["cs-CZ"])).toBe("en");
     writePreference(store, preferenceKeys.culture, "xx");
