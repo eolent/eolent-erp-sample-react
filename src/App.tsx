@@ -266,7 +266,9 @@ export function App(): ReactNode {
         const [shell] = await Promise.all([loadShellMessages(culture), catalog.load(culture)]);
         fallback = { ...shell, ...catalog.forCulture(culture) };
       } catch {
-        fallback = { ...(await loadShellMessages("en")), ...catalog.forCulture("en") };
+        // Even English may fail to load (offline): the pages then render with the texts of the keys, never without a translator.
+        const english = await loadShellMessages("en").catch(() => ({}));
+        fallback = { ...english, ...catalog.forCulture("en") };
       }
       try {
         return await loadTranslator(
