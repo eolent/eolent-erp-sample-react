@@ -9,38 +9,38 @@ importers:
   .:
     dependencies:
       '@eolent/api-client':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18
       '@eolent/approvals':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
+        specifier: 0.2.0-alpha.17
+        version: 0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
       '@eolent/audit':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
       '@eolent/core':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
       '@eolent/crm':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
+        specifier: 0.2.0-alpha.17
+        version: 0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
       '@eolent/identity':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
       '@eolent/invoicing':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
+        specifier: 0.2.0-alpha.17
+        version: 0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
       '@eolent/parties':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
+        specifier: 0.2.0-alpha.17
+        version: 0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)
       '@eolent/shell':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
       '@eolent/tenants':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
       '@eolent/ui':
-        specifier: 0.2.0-alpha.15
-        version: 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: 0.2.0-alpha.18
+        version: 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -175,11 +175,11 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@eolent/api-client@0.2.0-alpha.15':
-    resolution: {integrity: sha512-6C3gr+/+P4VvM9O9LuOh6mle9khSpHdsd4ojIfuD7SJkStgdu2Qru3avL9eOBxnrQFYGDYYhSmwn/RLe9D3q+w==}
+  '@eolent/api-client@0.2.0-alpha.18':
+    resolution: {integrity: sha512-vhKqCozDS4UQvNMomsNsK9pVaB2yalkEsmK894g5HUspeG4/x2DGiO6pb0ZRoKEHi5VtzMWQp9VEyClxEpPLkQ==}
 
-  '@eolent/approvals@0.2.0-alpha.15':
-    resolution: {integrity: sha512-vWWUZH3ZsA6zCZ+6NDTsStOzV6BcEOFRKYMfio4YkerOz9t3s3toKimcxWpzq8djZnn5zJHfmngJahVQJ4t6xQ==}
+  '@eolent/approvals@0.2.0-alpha.17':
+    resolution: {integrity: sha512-SOVjuV2Xz+sIFtKOCfvCsVO3T3oMu9PJgoltlzE+6I7Eg76yHewG7TLykyd748EuvpMz5LZmhW80OWaIlwJdjQ==}
     peerDependencies:
       '@eolent/api-client': '>=0.2.0-alpha.6 <0.3.0'
       '@eolent/core': '>=0.2.0-alpha.6 <0.3.0'
@@ -187,14 +187,14 @@ packages:
       '@eolent/ui': '>=0.2.0-alpha.6 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/audit@0.2.0-alpha.15':
-    resolution: {integrity: sha512-JfDZrJF6+O7QRm2/i6FsEVqtN/n/tMB/dMC+/F4/0rzA/VRYOGAd+oNPhm21Jf5ZQwKSVpQqDCTf4OQTpXke9w==}
+  '@eolent/audit@0.2.0-alpha.18':
+    resolution: {integrity: sha512-88G5HvyHrrve0sM4ROl0GnonIJWYO/DHwp2Cl8uAkYKtyyO1BXBmn54pyIkna1a1Q9emoG96lAX5TwIp0ptrjQ==}
     peerDependencies:
       '@eolent/ui': '>=0.2.0-alpha.0 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/core@0.2.0-alpha.15':
-    resolution: {integrity: sha512-BWTTQu0YyNVLuPAguT2uZOllgncd5WSxpxzx1gkvTGiJk+VbvYMtsSh5WemtKY8H9XHCdCee91/SPYQ8vea+5Q==}
+  '@eolent/core@0.2.0-alpha.18':
+    resolution: {integrity: sha512-2RM93xHgbitcehWkzIdpgzr+TWTzX6bxUIvec2cby4O2InSG+JeeOndVjVlRl3vvorjOSifOV1X+P3hEHzaOXg==}
     peerDependencies:
       '@types/react': ^19.0.0
       oidc-client-ts: ^3.5.0
@@ -207,8 +207,8 @@ packages:
       react:
         optional: true
 
-  '@eolent/crm@0.2.0-alpha.15':
-    resolution: {integrity: sha512-waZmZygEP7mZCC855zXAX+omsGXLCBQYs1qShvJD6IygbWuyZkMvmhMP/CygmJ4Ml7EPmXo+1ODnlDmnlIMRdQ==}
+  '@eolent/crm@0.2.0-alpha.17':
+    resolution: {integrity: sha512-4ycrJ6M0tX1XzuiPEVXiLvM4DYoOzCD2a+nm+IQDnvfwqxiEg1N/P5wLnpymhr7c9bYRMyylW1TxLmzSZ3tbCA==}
     peerDependencies:
       '@eolent/api-client': '>=0.2.0-alpha.13 <0.3.0'
       '@eolent/core': '>=0.2.0-alpha.13 <0.3.0'
@@ -216,14 +216,14 @@ packages:
       '@eolent/ui': '>=0.2.0-alpha.13 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/identity@0.2.0-alpha.15':
-    resolution: {integrity: sha512-Go72I30KdJ2WExiyAhEhqDnnPLGyyMpOgALmm4/yJises435jdbAKjrqTTOD5f5xpONAUyCk1gHU5Cw7/zK3EA==}
+  '@eolent/identity@0.2.0-alpha.18':
+    resolution: {integrity: sha512-NB7WnSjbCfYboTGRvYHrtJghLEqNQx4D/AAE9e9nuKZEF0621+P2u6wOATz/0yMjg+AQSi5QNiN0gWJJoUgrYw==}
     peerDependencies:
       '@eolent/ui': '>=0.2.0-alpha.0 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/invoicing@0.2.0-alpha.15':
-    resolution: {integrity: sha512-qdxiRozz9+GSP4z9VIG3tWhyZZTMruqhCrvDvu1jm1VhAN8RXdC/pFeejgQBnFO79Y9p6qyI2Hbmm1cfXzKeNg==}
+  '@eolent/invoicing@0.2.0-alpha.17':
+    resolution: {integrity: sha512-j2tq0lUpHETQlniaTPBOyo7uR/xM6MWiRL5ioMZ0OtPeFnbZ4SX9q2pvSOFpDf3AiLkJMx7B8xyPV0gW+7LbHQ==}
     peerDependencies:
       '@eolent/api-client': '>=0.2.0-alpha.6 <0.3.0'
       '@eolent/core': '>=0.2.0-alpha.6 <0.3.0'
@@ -231,8 +231,8 @@ packages:
       '@eolent/ui': '>=0.2.0-alpha.6 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/parties@0.2.0-alpha.15':
-    resolution: {integrity: sha512-/hQmGV5jmgWH9B4akEemrX7aM+WJXX+n63suFMTlyrkICVYCSNAyZv8v4ZmIiUf6lpRq5C+melej9x0vnQ4sWA==}
+  '@eolent/parties@0.2.0-alpha.17':
+    resolution: {integrity: sha512-oPP64YGNxjGWbD+cmiQBg6a36Z0fhd7Ll3nhbz3nAputIY6KOZvFfk9WMh5nWY6F3Sr4FimDatITVvg/EUCkoA==}
     peerDependencies:
       '@eolent/api-client': '>=0.2.0-alpha.6 <0.3.0'
       '@eolent/core': '>=0.2.0-alpha.6 <0.3.0'
@@ -240,20 +240,20 @@ packages:
       '@eolent/ui': '>=0.2.0-alpha.6 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/shell@0.2.0-alpha.15':
-    resolution: {integrity: sha512-yhOwHrpTcIPXaXgVu8f76ORJmBP5dYicgQ5y4ozF6klYmzM8DaAqh+Yrekipa8CeTNXBix30vNVqijTpmgyhqA==}
+  '@eolent/shell@0.2.0-alpha.18':
+    resolution: {integrity: sha512-5jylcwqySfzE8Hrem7iIqF8sFqyzeqlsTcSDFE/SQltXMemwlEj1uJWWNjLBKdgLvwqh7gVtxANvWrv9Y8VRkg==}
     peerDependencies:
       '@eolent/ui': '>=0.2.0-alpha.0 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/tenants@0.2.0-alpha.15':
-    resolution: {integrity: sha512-01toSACf4sY3KJCbgMVEjNXHYn5P7AQKwTsqUg4wqz+C6fdf3DLJIsv/ZbPo6BxYYAc8COQP+DdftZlvJ+Yp+A==}
+  '@eolent/tenants@0.2.0-alpha.18':
+    resolution: {integrity: sha512-32JncU6l+diV+zNFv3W7ueX6oXo43YKTi+mMGxcTliIbPTSqTCxGSuVQvi18MMetHcUyQM3JksbXtZ6LToYprg==}
     peerDependencies:
       '@eolent/ui': '>=0.2.0-alpha.0 <0.3.0'
       react: ^19.0.0
 
-  '@eolent/ui@0.2.0-alpha.15':
-    resolution: {integrity: sha512-U3YdvpQ4ijMc4+1mbjILeIBJWBE+fpJQ3nnj5Rw6SYMMYNArvEEdru5EKuFr3JtUqgI6RbTGBC9JO5BouM2zYA==}
+  '@eolent/ui@0.2.0-alpha.18':
+    resolution: {integrity: sha512-lj6AgZ2Az1mFIBd9lNgpHk2gnZfxekrz+Tvd8Bcup4bVEo5So5ePhghRnuB+5qvGh0PQonNc3n9TukC/jhJshA==}
     peerDependencies:
       react: ^19.0.0
       tailwindcss: ^4.0.0
@@ -1142,8 +1142,8 @@ packages:
     resolution: {integrity: sha512-Yg7+ztRkqslMAS2iFaU+Oa4KTSidr63OsFGlOrJoW981kIYO3CGCS3wA95P1mUi/IVSJkn0D479KTJpVpvFNuw==}
     engines: {node: '>=18'}
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@12.2.2:
+    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -1744,90 +1744,90 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@eolent/api-client@0.2.0-alpha.15': {}
+  '@eolent/api-client@0.2.0-alpha.18': {}
 
-  '@eolent/approvals@0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
+  '@eolent/approvals@0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       react: 19.3.1
 
-  '@eolent/audit@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
+  '@eolent/audit@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
       - oidc-client-ts
 
-  '@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)':
+  '@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@eolent/crm@0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
+  '@eolent/crm@0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       react: 19.3.1
 
-  '@eolent/identity@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
+  '@eolent/identity@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
-      react: 19.3.1
-    transitivePeerDependencies:
-      - '@types/react'
-      - oidc-client-ts
-
-  '@eolent/invoicing@0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
-    dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
-      react: 19.3.1
-
-  '@eolent/parties@0.2.0-alpha.15(@eolent/api-client@0.2.0-alpha.15)(@eolent/core@0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
-    dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
-      react: 19.3.1
-
-  '@eolent/shell@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
-    dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
-      intl-messageformat: 12.2.1
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
       - oidc-client-ts
 
-  '@eolent/tenants@0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
+  '@eolent/invoicing@0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
     dependencies:
-      '@eolent/api-client': 0.2.0-alpha.15
-      '@eolent/core': 0.2.0-alpha.15(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/shell': 0.2.0-alpha.15(@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
-      '@eolent/ui': 0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      react: 19.3.1
+
+  '@eolent/parties@0.2.0-alpha.17(@eolent/api-client@0.2.0-alpha.18)(@eolent/core@0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1))(@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1))(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(react@19.3.1)':
+    dependencies:
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      react: 19.3.1
+
+  '@eolent/shell@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      intl-messageformat: 12.2.2
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
       - oidc-client-ts
 
-  '@eolent/ui@0.2.0-alpha.15(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@eolent/tenants@0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@eolent/api-client': 0.2.0-alpha.18
+      '@eolent/core': 0.2.0-alpha.18(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/shell': 0.2.0-alpha.18(@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5))(@types/react@19.3.3)(react@19.3.1)
+      '@eolent/ui': 0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - oidc-client-ts
+
+  '@eolent/ui@0.2.0-alpha.18(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       '@tanstack/react-table': 9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
@@ -2745,7 +2745,7 @@ snapshots:
 
   index-to-position@1.2.0: {}
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@12.2.2:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23

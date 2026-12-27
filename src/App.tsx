@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { ApiError, createClient } from "@eolent/api-client";
 import type { Client, Problem } from "@eolent/api-client";
@@ -12,9 +12,14 @@ import {
   approvalsModule,
   createApprovalsClient,
 } from "@eolent/approvals";
-import { AuditClientProvider, auditMessages, auditModule } from "@eolent/audit";
+import { AuditClientProvider, auditLanguages, auditMessages, auditModule } from "@eolent/audit";
 import { CrmClientProvider, createCrmClient, crmMessages, crmModule } from "@eolent/crm";
-import { IdentityClientProvider, identityMessages, identityModule } from "@eolent/identity";
+import {
+  IdentityClientProvider,
+  identityLanguages,
+  identityMessages,
+  identityModule,
+} from "@eolent/identity";
 import { InvoicingClientProvider, invoicingMessages, invoicingModule } from "@eolent/invoicing";
 import { PartiesClientProvider, partiesMessages, partiesModule } from "@eolent/parties";
 import {
@@ -23,9 +28,10 @@ import {
   Shell,
   createTranslator,
   loadTranslator,
-  shellMessages,
+  loadShellMessages,
+  CulturePicker,
 } from "@eolent/shell";
-import { TenantsClientProvider, tenantsMessages, tenantsModule } from "@eolent/tenants";
+import { TenantsClientProvider, tenantsLanguages, tenantsMessages, tenantsModule } from "@eolent/tenants";
 import type { NavigateOptions, Translator } from "@eolent/shell";
 import { createMessageCatalog } from "@eolent/shell/data";
 import {
@@ -72,9 +78,9 @@ catalog.register("invoicing", invoicingMessages);
 catalog.register("crm", crmMessages);
 catalog.register("purchases", purchasesMessages);
 catalog.register("approvals", approvalsMessages);
-catalog.register("identity", identityMessages);
-catalog.register("tenants", tenantsMessages);
-catalog.register("audit", auditMessages);
+catalog.register("identity", { ...identityMessages, ...identityLanguages });
+catalog.register("tenants", { ...tenantsMessages, ...tenantsLanguages });
+catalog.register("audit", { ...auditMessages, ...auditLanguages });
 
 /** The path and the query string of the address, and a move that may replace the history entry (the filters of a list are typed into it). */
 function usePath(): [string, string, (path: string, options?: NavigateOptions) => void] {
@@ -251,30 +257,41 @@ export function App(): ReactNode {
     writePreference(browserStore("local"), preferenceKeys.culture, culture);
   }, [culture]);
 
-  const fallback = useMemo(() => ({ ...shellMessages, ...catalog.forCulture(culture) }), [culture]);
   useEffect(() => {
     let current = true;
-    loadTranslator(
-      async (c) => (await fetch(`/api/v1/localization/resources/${c}`)).json(),
-      culture,
-      fallback,
-    ).then(
+    // The shell's texts and those of the modules in the chosen language load together (the languages are lazy files); the backend's texts come on top.
+    (async () => {
+      let fallback: Record<string, string>;
+      try {
+        const [shell] = await Promise.all([loadShellMessages(culture), catalog.load(culture)]);
+        fallback = { ...shell, ...catalog.forCulture(culture) };
+      } catch {
+        // Even English may fail to load (offline): the pages then render with the texts of the keys, never without a translator.
+        const english = await loadShellMessages("en").catch(() => ({}));
+        fallback = { ...english, ...catalog.forCulture("en") };
+      }
+      try {
+        return await loadTranslator(
+          async (c) => (await fetch(`/api/v1/localization/resources/${c}`)).json(),
+          culture,
+          fallback,
+        );
+      } catch {
+        // The backend is not reachable or answered something else: the pages still render with the texts of the modules.
+        return createTranslator({ culture, messages: {}, fallback });
+      }
+    })().then(
       (loaded) => {
         if (current) {
           setTranslator(loaded);
         }
       },
-      () => {
-        // The backend is not reachable or answered something else: the pages still render with the texts of the modules.
-        if (current) {
-          setTranslator(createTranslator({ culture, messages: {}, fallback }));
-        }
-      },
+      () => undefined,
     );
     return () => {
       current = false;
     };
-  }, [culture, fallback]);
+  }, [culture]);
 
   async function signIn(token: string, restoring = false): Promise<void> {
     setPhase({ kind: "loading" });
@@ -361,15 +378,7 @@ export function App(): ReactNode {
   // The language and theme switches: in the header of the shell when signed in, at the top of the sign-in page otherwise (never floating over the content).
   const preferences = (
     <>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => {
-          setCulture(culture === "en" ? "cs" : "en");
-        }}
-      >
-        {culture === "en" ? "Česky" : "English"}
-      </Button>
+      <CulturePicker culture={culture} onChange={setCulture} />
       <Button
         variant="outline"
         size="sm"
